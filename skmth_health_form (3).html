@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SKMTH Health Surveillance Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 10px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            margin: -20px -20px 20px -20px;
+            border-radius: 8px 8px 0 0;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 22px;
+        }
+        .header p {
+            margin: 0;
+            font-size: 14px;
+        }
+        .contact-info {
+            background: #34495e;
+            color: white;
+            padding: 10px;
+            margin: 15px -20px;
+            text-align: center;
+            font-size: 13px;
+        }
+        .section {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #fafafa;
+        }
+        .section h2 {
+            color: #2c3e50;
+            margin: 0 0 15px 0;
+            font-size: 18px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .required {
+            color: red;
+        }
+        input[type="text"], input[type="date"], select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input[type="text"]:focus, input[type="date"]:focus, select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        .radio-option, .checkbox-option {
+            display: block;
+            margin: 8px 0;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+        }
+        .radio-option:hover, .checkbox-option:hover {
+            background: #f0f8ff;
+        }
+        .radio-option.selected, .checkbox-option.selected {
+            background: #e3f2fd;
+            border-color: #3498db;
+        }
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 8px;
+        }
+        .warning {
+            background: #ffebee;
+            border: 2px solid #f44336;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        .warning h3 {
+            color: #d32f2f;
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+        .warning p {
+            color: #d32f2f;
+            font-weight: bold;
+            margin: 0;
+        }
+        .hidden {
+            display: none;
+        }
+        .submit-btn {
+            background: #27ae60;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+        }
+        .submit-btn:hover {
+            background: #2ecc71;
+        }
+        .submit-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .success-message h3 {
+            color: #155724;
+            margin: 0 0 10px 0;
+        }
+        .success-message p {
+            color: #155724;
+            margin: 0 0 15px 0;
+        }
+        .share-buttons {
+            text-align: center;
+            margin-top: 15px;
+        }
+        .share-btn {
+            margin: 5px;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            font-size: 14px;
+        }
+        .whatsapp-btn { background: #25D366; }
+        .email-btn { background: #4285F4; }
+        .link-btn { background: #17a2b8; }
+        .share-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SKMTH - Occupational Health Active Surveillance</h1>
+            <p>You have been identified as a close contact of a confirmed meningococcal meningitis case. Completing this form is mandatory. Your participation is crucial for your health and safety. This will take 2 minutes.</p>
+        </div>
+        
+        <div class="contact-info">
+            For help, contact Occupational Health at +267 3735627 / 3735628 or tbadisa@skmth.org.bw
+        </div>
+
+        <div id="successMessage" class="success-message hidden">
+            <h3>✅ Form Submitted Successfully!</h3>
+            <p>Your health surveillance form has been submitted. You will receive confirmation shortly.</p>
+            <div class="share-buttons">
+                <button class="share-btn whatsapp-btn" onclick="shareWhatsApp()">Share via WhatsApp</button>
+                <button class="share-btn email-btn" onclick="shareEmail()">Share via Email</button>
+                <button class="share-btn link-btn" onclick="copyLink()">Copy Link</button>
+            </div>
+        </div>
+
+        <form id="surveillanceForm">
+            <!-- Section 2: Exposure & Symptoms - Show first -->
+            <div class="section">
+                <h2>Section 1: Exposure & Symptoms</h2>
+
+                <div class="form-group">
+                    <label>Which best describes your exposure? <span class="required">*</span></label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="exposure" value="Direct clinical care">
+                            Direct clinical care (e.g., nursing, procedures)
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="exposure" value="Aerosol-generating procedure">
+                            Performed/assisted an aerosol-generating procedure (e.g., intubation)
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="exposure" value="Prolonged close contact">
+                            Prolonged close contact without a mask (>10 mins, within 1-2m)
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="exposure" value="Respiratory secretions">
+                            Exposure to respiratory secretions without PPE
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="exposure" value="None of the above" id="exposureNone">
+                            None of the above
+                        </label>
+                    </div>
+                    <div class="error-message" id="exposureError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Are you experiencing ANY of these symptoms RIGHT NOW? <span class="required">*</span></label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="symptoms" value="Fever">
+                            Fever (≥38°C or feeling feverish with chills)
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="symptoms" value="Headache">
+                            Severe or persistent headache
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="symptoms" value="Stiff neck">
+                            Stiff neck (pain when bending neck forward)
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="symptoms" value="Nausea">
+                            Nausea or vomiting
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="symptoms" value="Photophobia">
+                            Photophobia (sensitivity to light)
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="symptoms" value="Confusion">
+                            Confusion or drowsiness
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="symptoms" value="Rash">
+                            New rash that does not fade under pressure
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="symptoms" value="None" id="symptomNone">
+                            None of the above
+                        </label>
+                    </div>
+                    <div class="error-message" id="symptomsError"></div>
+                </div>
+
+                <div id="warningSection" class="warning hidden">
+                    <h3>🛑 STOP</h3>
+                    <p>You must seek IMMEDIATE medical evaluation at the Emergency Department. Do NOT come to work. Inform your line manager and Occupational Health at +267 3735627.</p>
+                </div>
+            </div>
+
+            <!-- Section 1: Employee Details - Hidden initially -->
+            <div class="section hidden" id="employeeSection">
+                <h2>Section 2: Employee Details</h2>
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name <span class="required">*</span></label>
+                    <input type="text" id="fullName" name="fullName" required>
+                    <div class="error-message" id="fullNameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="employeeId">Employee ID <span class="required">*</span></label>
+                    <input type="text" id="employeeId" name="employeeId" required>
+                    <div class="error-message" id="employeeIdError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department/Unit <span class="required">*</span></label>
+                    <select id="department" name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="AICU">AICU</option>
+                        <option value="Accident & Emergency">Accident & Emergency</option>
+                        <option value="Pathology & Laboratory">Pathology & Laboratory</option>
+                        <option value="Radiology">Radiology</option>
+                        <option value="Clinical Coordinators Office">Clinical Coordinators Office</option>
+                        <option value="Physiotherapy">Physiotherapy</option>
+                        <option value="Counselling">Counselling</option>
+                        <option value="Ophthalmology">Ophthalmology</option>
+                        <option value="Occupational Health Services">Occupational Health Services</option>
+                        <option value="IPC">IPC</option>
+                        <option value="Dietetics">Dietetics</option>
+                        <option value="Nursing Department">Nursing Department</option>
+                        <option value="Renal Unit">Renal Unit</option>
+                        <option value="Internal Medicine">Internal Medicine</option>
+                        <option value="NICU">NICU</option>
+                        <option value="OBGY">OBGY</option>
+                        <option value="Paediatric Unit">Paediatric Unit</option>
+                        <option value="Pharmacy">Pharmacy</option>
+                        <option value="PICU">PICU</option>
+                        <option value="Surgical">Surgical</option>
+                        <option value="CSSD & Theatre">CSSD & Theatre</option>
+                        <option value="Quality">Quality</option>
+                        <option value="Radiation Oncology">Radiation Oncology</option>
+                        <option value="Medical Oncology">Medical Oncology</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <div class="error-message" id="departmentError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phoneNumber">WhatsApp/Phone Number <span class="required">*</span></label>
+                    <input type="text" id="phoneNumber" name="phoneNumber" required>
+                    <div class="error-message" id="phoneNumberError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="exposureDate">Date of Last Exposure <span class="required">*</span></label>
+                    <input type="date" id="exposureDate" name="exposureDate" required>
+                    <div class="error-message" id="exposureDateError"></div>
+                </div>
+            </div>
+
+            <!-- Section 3: Agreement & Signature -->
+            <div class="section hidden" id="agreementSection">
+                <h2>Section 3: Agreement & Signature</h2>
+
+                <div class="form-group">
+                    <label>Do you agree to participate in daily health checks for the next 7 days? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="agreement" value="yes">
+                            Yes, I agree and will report any symptoms daily.
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="agreement" value="no">
+                            No, I refuse to participate at this time.
+                        </label>
+                    </div>
+                    <div class="error-message" id="agreementError"></div>
+                </div>
+
+                <div class="form-group hidden" id="signatureAgreement">
+                    <label for="signatureAgree">By typing your full name below, you confirm the information is true and agree to participate. <span class="required">*</span></label>
+                    <input type="text" id="signatureAgree" name="signatureAgree">
+                    <div class="error-message" id="signatureAgreeError"></div>
+                </div>
+
+                <div class="form-group hidden" id="signatureRefusal">
+                    <label for="signatureRefuse">I acknowledge the offer of health surveillance and understand the risks of refusing. I voluntarily choose not to participate. Type your full name below. <span class="required">*</span></label>
+                    <input type="text" id="signatureRefuse" name="signatureRefuse">
+                    <div class="error-message" id="signatureRefuseError"></div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn hidden" id="submitButton">Submit Form</button>
+        </form>
+    </div>
+
+    <script>
+        let formData = {};
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set max date to today for exposure date
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('exposureDate').max = today;
+            
+            setupAutoSave();
+            setupSymptomLogic();
+            setupExposureLogic();
+            setupAgreementLogic();
+            setupFormSubmission();
+        });
+
+        function setupAutoSave() {
+            const inputs = document.querySelectorAll('input, select');
+            inputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    formData[input.name] = input.value;
+                    console.log('Data saved:', input.name, input.value);
+                });
+            });
+        }
+
+        function setupSymptomLogic() {
+            const symptomCheckboxes = document.querySelectorAll('input[name="symptoms"]');
+            const warningSection = document.getElementById('warningSection');
+            const noneCheckbox = document.getElementById('symptomNone');
+            const employeeSection = document.getElementById('employeeSection');
+            const agreementSection = document.getElementById('agreementSection');
+            const submitButton = document.getElementById('submitButton');
+
+            symptomCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const checkedSymptoms = Array.from(symptomCheckboxes)
+                        .filter(cb => cb.checked && cb.value !== 'None');
+
+                    // Show employee details section if any symptoms are selected
+                    if (checkedSymptoms.length > 0 || noneCheckbox.checked) {
+                        employeeSection.classList.remove('hidden');
+                        agreementSection.classList.remove('hidden');
+                        submitButton.classList.remove('hidden');
+                    } else {
+                        employeeSection.classList.add('hidden');
+                        agreementSection.classList.add('hidden');
+                        submitButton.classList.add('hidden');
+                    }
+
+                    if (checkedSymptoms.length > 0) {
+                        warningSection.classList.remove('hidden');
+                        noneCheckbox.checked = false;
+                    } else {
+                        warningSection.classList.add('hidden');
+                    }
+
+                    if (noneCheckbox.checked) {
+                        symptomCheckboxes.forEach(cb => {
+                            if (cb !== noneCheckbox) cb.checked = false;
+                        });
+                        warningSection.classList.add('hidden');
+                    }
+
+                    updateStyles();
+                });
+            });
+        }
+
+        function setupExposureLogic() {
+            const exposureCheckboxes = document.querySelectorAll('input[name="exposure"]');
+            const noneCheckbox = document.getElementById('exposureNone');
+
+            exposureCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    if (noneCheckbox.checked) {
+                        exposureCheckboxes.forEach(cb => {
+                            if (cb !== noneCheckbox) cb.checked = false;
+                        });
+                    } else if (this !== noneCheckbox && this.checked) {
+                        noneCheckbox.checked = false;
+                    }
+                    updateStyles();
+                });
+            });
+        }
+
+        function setupAgreementLogic() {
+            const agreementRadios = document.querySelectorAll('input[name="agreement"]');
+            const signatureAgreement = document.getElementById('signatureAgreement');
+            const signatureRefusal = document.getElementById('signatureRefusal');
+
+            agreementRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    if (this.value === 'yes') {
+                        signatureAgreement.classList.remove('hidden');
+                        signatureRefusal.classList.add('hidden');
+                        document.getElementById('signatureRefuse').value = '';
+                    } else {
+                        signatureRefusal.classList.remove('hidden');
+                        signatureAgreement.classList.add('hidden');
+                        document.getElementById('signatureAgree').value = '';
+                    }
+                    updateStyles();
+                });
+            });
+        }
+
+        function updateStyles() {
+            document.querySelectorAll('.radio-option').forEach(option => {
+                const radio = option.querySelector('input[type="radio"]');
+                if (radio && radio.checked) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+
+            document.querySelectorAll('.checkbox-option').forEach(option => {
+                const checkbox = option.querySelector('input[type="checkbox"]');
+                if (checkbox && checkbox.checked) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+        }
+
+        function setupFormSubmission() {
+            const form = document.getElementById('surveillanceForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (validateForm()) {
+                    document.getElementById('surveillanceForm').style.display = 'none';
+                    document.getElementById('successMessage').classList.remove('hidden');
+                }
+            });
+        }
+
+        function validateForm() {
+            let isValid = true;
+            
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+
+            // Check exposure selection
+            if (!document.querySelector('input[name="exposure"]:checked')) {
+                document.getElementById('exposureError').textContent = 'Please select your exposure type';
+                isValid = false;
+            }
+
+            // Check symptoms selection
+            if (!document.querySelector('input[name="symptoms"]:checked')) {
+                document.getElementById('symptomsError').textContent = 'Please select your symptoms status';
+                isValid = false;
+            }
+
+            // Only validate employee details if the section is visible
+            const employeeSection = document.getElementById('employeeSection');
+            if (!employeeSection.classList.contains('hidden')) {
+                const requiredFields = ['fullName', 'employeeId', 'department', 'phoneNumber', 'exposureDate'];
+                requiredFields.forEach(fieldId => {
+                    const field = document.getElementById(fieldId);
+                    if (!field.value.trim()) {
+                        document.getElementById(fieldId + 'Error').textContent = 'This field is required';
+                        isValid = false;
+                    }
+                });
+            }
+
+            // Check agreement selection
+            const agreement = document.querySelector('input[name="agreement"]:checked');
+            if (!agreement) {
+                document.getElementById('agreementError').textContent = 'Please select your participation choice';
+                isValid = false;
+            } else {
+                // Check signature based on agreement
+                if (agreement.value === 'yes') {
+                    if (!document.getElementById('signatureAgree').value.trim()) {
+                        document.getElementById('signatureAgreeError').textContent = 'Digital signature is required';
+                        isValid = false;
+                    }
+                } else if (agreement.value === 'no') {
+                    if (!document.getElementById('signatureRefuse').value.trim()) {
+                        document.getElementById('signatureRefuseError').textContent = 'Digital signature is required';
+                        isValid = false;
+                    }
+                }
+            }
+
+            return isValid;
+        }
+
+        function shareWhatsApp() {
+            const url = window.location.href;
+            const message = 'SKMTH Health Surveillance Form: ' + url;
+            window.open('https://wa.me/?text=' + encodeURIComponent(message));
+        }
+
+        function shareEmail() {
+            const url = window.location.href;
+            const subject = 'SKMTH Health Surveillance Form';
+            const body = 'Please complete this health surveillance form: ' + url;
+            window.location.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        }
+
+        function copyLink() {
+            const url = window.location.href;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(url).then(function() {
+                    alert('Form link copied to clipboard!');
+                });
+            } else {
+                alert('Your form link is: ' + url);
+            }
+        }
+    </script>
+</body>
+</html>
